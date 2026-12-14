@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- セキュリティ設定：外部との通信・外部ファイルの読み込みをすべて禁止しています -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>かんたんピボット＆グラフ</title>
+<!-- アイコン：パソコンのタブは埋め込み画像、スマホのホーム画面は同じフォルダの画像（icon-180.png・icon-192.png） -->
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAEvElEQVR4AexZW28bRRSe2V3f7cROIKGprES0FImLEgkJCcELEkL0pT8ApW+8IcQL/AEU8dBK/QXAD+ANQVUhVVBKISRIyFHU1qWBOk0vNM2l3tpZey8zjL3NYTx7k22ctRtbX0Zn55yd831zxqMZR5r9eHugIaEB/wwFhF3AYQWGFehyBgKWEO2Dj79CTwFN5gRRixKDWno4IAYiJqWEUuolw1MAe4ESM61Us9FyNvYoGz1wNJNmohVMdUQJ4+MKbwFMNzHefWX7o5PVhfn4wukDB0s6H3v/TXU0pjEBXkXwFoAoIlY8auUnEm/NzYSFI2NRjEzKyLjOP0I+AhBtFI5ijKXwgBBGjEZn3wE0CB+/CgwCf98l9JQIsCyi1fUe4V7F4uHMYhHLfx6Dl5BaqRSKa73Aya/vHf1qh8fZSyUh0Z5W61ZAbnTkjdmXeoGSmRHIqckpIVEmlRJihMfgCggv9NvjYRLQb3Nv8zkEFTBNS63u9QLUcUDQTVNI9D9so9Va7dbdf3oB0xL3+MqeJiTSanV7qXi1wUtoNJ2aPfF8LxBRFIHW2EhGSJROJoUY4TFYgPBCvz12IqC0s3JzaxlQrj0MUVXbAjbKq5fXv7y8/gXgu+KZQRJAqOVzPzp4JcEVoJSynRRgWeL9WgiAyEDDqZbQllxsBDa4M4zvCRbAtrY/1zcAdx/sEtLyIwdBJnjbMgzT5Kkwe/uRKoxQ1TTW74NgAelk4sRMHnB0MidJmB9RxhHwtmU4t9Hx0RFhhFQiwedy2sECMMaKLANk2eUV8LZluLCRWnKx0Vh2Zxjf48KGd3dsm8Vr5g/f/4elX2gtYDF0lqtXAoxzn9fPfAbQzy6Qq6udUfR/q1cCqKEj9h3dR+Mx6HbrT9TLGyyAEFLXDYBhsF98xdHAC4Zz+2MnTfDahjgKQux4arugZdmdYXxPsICdsvpr4SqgWPpbOOKapAZeMPZaT5GmZV37ax28tlHTdZ4Ks+9sPrRd0KrVKuv3QbCAZ3LZt1+fA7z6wnFZlvkRFSkOXjBSiXhLjCzPvXgMvLYRj0b5GGbnJ5+1XdBmM+LFn4XxCBbAR/ehPRTgWpQD7DwEFbAsi20pgLounsDYdIMXDNJ64GOnv5pugNc2nFst26xsF7SE/XOAJfBGcAXYWNxF+/7mdlkgZ1GDC3hy/RdOmoSQB1u7QhijKxB73ItLfSaVfPnY9D5m8kfGnafRfS+ETceiEZ6cLEnTUxNCmPM0msukhZhU96dRnkcf2sFLqA9J85SGAvjZCMP2q0DzNtRyewyDIcvpx8FHAHtNQhhv7ZYv/V4A3ChqGfW9bOUUIKW+A14wrpw6vfTBJ4DF+Q9/1BB4bePTqdK547d5vGYWbRe0u+pjjBs0mA5XSK69jU42/7Jy/U7q4or8zaIBuLCs/LwycWVlEvBTYQy8YFzYeO7bzRnA+fv58wUFvLaxdoPcXmvB8iq1XU/a38ylmwnNjDU0NDi5/HkLQBhLkT82chevT4SIxVvjmhlHWMKYrYh2BGCMEZaxHJWUhBRJhgMlgeUYkhQ2ly7cm10+FUC48ZGwJIcJ77lv8kd+AuyIPm+HAsIu0LACwwp0OQOhL6Eu+aN/AQAA///gP3oOAAAABklEQVQDAJMKV6rX+SGXAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <style>
 :root{
   --bg:#f5f6f8;--card:#fff;--text:#1d2330;--muted:#667085;--line:#e3e6eb;--head:#f0f2f5;
@@ -113,7 +117,7 @@ footer a{color:var(--accent)}
 
 /* ===== 設定（公開時に書き換えてください） ===== */
 const PROMO = { url: '', label: '高機能版はこちら' };
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CFG_KEY = 'pivot-chart:v1:cfg';   // 保存するのは「表の組み方」だけ。読み込んだデータは保存しません
 
 /* ===== 小道具 ===== */
